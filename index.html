@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Londres en famille — Avril 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nuit:       #12101E;
+    --robe:       #1C1A2E;
+    --or:         #C4A44A;
+    --or-clair:   #F0D990;
+    --parchemin:  #FDFAF3;
+    --griffondor: #8B1A1A;
+    --sortilege:  #4A3B89;
+    --gris:       #7A6A58;
+    --nav-h:      56px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--parchemin);
+    color: #2C1E0E;
+    font-family: 'Crimson Text', Georgia, serif;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--nuit);
+    padding: 56px 24px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 28px,
+      rgba(196,164,74,0.04) 28px, rgba(196,164,74,0.04) 56px
+    );
+  }
+  .hero-stars {
+    font-size: 0.7rem;
+    letter-spacing: 0.4rem;
+    color: rgba(196,164,74,0.4);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'EB Garamond', Palatino, serif;
+    font-size: clamp(2.2rem, 8vw, 4.2rem);
+    color: var(--or-clair);
+    line-height: 1.08;
+    position: relative;
+    font-weight: 400;
+  }
+  .hero h1 em { font-style: italic; color: var(--or); }
+  .hero .subtitle {
+    margin-top: 12px;
+    color: rgba(196,164,74,0.5);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .hero .dates {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(196,164,74,0.1);
+    border: 1px solid rgba(196,164,74,0.3);
+    border-radius: 100px;
+    padding: 8px 18px;
+    color: var(--or-clair);
+    font-size: 0.88rem;
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero .dates span { color: var(--or); font-weight: 600; }
+
+  /* ── INFOS PRATIQUES ── */
+  .practical {
+    background: var(--griffondor);
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    justify-content: center;
+  }
+  .practical-item {
+    color: #FDDADA;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .practical-item strong { color: white; font-weight: 600; }
+  .practical-item::before { content: attr(data-icon); font-size: 0.95rem; }
+
+  /* ── NAV STICKY ── */
+  .day-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--robe);
+    border-bottom: 1px solid rgba(196,164,74,0.3);
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .day-nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    gap: 2px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: background 0.2s, border-color 0.2s;
+    min-width: 64px;
+    text-decoration: none;
+  }
+  .nav-btn:hover { background: rgba(196,164,74,0.08); }
+  .nav-btn.active {
+    border-bottom-color: var(--or);
+    background: rgba(196,164,74,0.1);
+  }
+  .nav-btn .nav-num {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--or);
+    line-height: 1;
+  }
+  .nav-btn .nav-label {
+    font-size: 0.58rem;
+    color: rgba(196,164,74,0.6);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .nav-btn.active .nav-label { color: var(--or-clair); }
+  .nav-sep {
+    width: 1px;
+    background: rgba(196,164,74,0.15);
+    margin: 8px 0;
+    flex-shrink: 0;
+  }
+
+  /* ── CONTAINER ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 28px 16px 60px; }
+
+  /* ── LÉGENDE ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    background: white;
+    border-radius: 14px;
+    padding: 12px 16px;
+    border: 1px solid rgba(196,164,74,0.25);
+    margin-bottom: 28px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; color: var(--gris); }
+
+  /* ── SECTION TITRE ── */
+  .day-section { scroll-margin-top: calc(var(--nav-h) + 8px); }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    margin-top: 36px;
+  }
+  .section-label:first-child { margin-top: 0; }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(196,164,74,0.5), transparent);
+  }
+  .section-label span {
+    font-family: 'EB Garamond', Palatino, serif;
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+    color: var(--robe);
+    white-space: nowrap;
+    font-weight: 400;
+    font-style: italic;
+  }
+  .section-label .day-num {
+    background: var(--robe);
+    color: var(--or);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,164,74,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'EB Garamond', serif;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(196,164,74,0.2);
+    margin-bottom: 12px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 20px rgba(196,164,74,0.1); border-color: rgba(196,164,74,0.35); }
+  .card-header {
+    padding: 14px 16px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 1px solid rgba(196,164,74,0.12);
+  }
+  .card-icon {
+    font-size: 1.3rem;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .icon-nuit    { background: #1C1A2E; }
+  .icon-or      { background: #F5E6C0; }
+  .icon-griffon { background: #F5E8E8; }
+  .icon-serpent { background: #E8F5E8; }
+  .icon-magie   { background: #EDE8FF; }
+  .icon-ambre   { background: #FFF5E0; }
+
+  .card-title {
+    font-family: 'EB Garamond', Palatino, serif;
+    font-size: clamp(1rem, 3.5vw, 1.15rem);
+    color: #1C1218;
+    line-height: 1.3;
+    font-weight: 400;
+  }
+  .card-time {
+    font-size: 0.68rem;
+    color: var(--or);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .card-body { padding: 12px 16px 14px; }
+  .card-desc { font-size: 0.92rem; color: #5A4A38; line-height: 1.65; margin-bottom: 10px; }
+
+  /* ── TAGS ── */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: 0.68rem;
+    padding: 3px 9px;
+    border-radius: 100px;
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+  }
+  .tag-free      { background: #1E2E1E; color: #8ABE8A; border: 0.5px solid #4A8A4A; }
+  .tag-kids      { background: #2E1E10; color: #D4946A; border: 0.5px solid #A06040; }
+  .tag-walk      { background: #2A2050; color: #B8AAEE; border: 0.5px solid #6B5FCC; }
+  .tag-tip       { background: #2E2A10; color: #D4C44A; border: 0.5px solid #A09020; }
+  .tag-transport { background: var(--or); color: #1C1218; border: 0.5px solid #A08030; font-weight: 600; }
+
+  /* ── TIP BOX ── */
+  .tip-box {
+    background: linear-gradient(135deg, #2A2010, #1E1808);
+    border: 1px solid rgba(196,164,74,0.35);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .tip-box .tip-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .tip-box p { font-size: 0.88rem; color: #D4C090; line-height: 1.6; }
+  .tip-box strong { color: var(--or-clair); }
+
+  /* ── TRANSPORT BANNER ── */
+  .transport-banner {
+    background: var(--robe);
+    border: 1px solid rgba(196,164,74,0.3);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #D4C090;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .transport-banner .t-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+  .transport-banner strong { color: var(--or); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    color: var(--or);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(196,164,74,0.35);
+  }
+
+  /* ── RESTAURANT INLINE ── */
+  .resto-inline {
+    background: linear-gradient(135deg, #FDFAF3, #F5EDD8);
+    border: 1px solid rgba(196,164,74,0.4);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .resto-inline-icon {
+    font-size: 1.3rem;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: rgba(196,164,74,0.15);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .resto-inline-body { flex: 1; min-width: 0; }
+  .resto-inline-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 2px;
+    font-weight: 600;
+  }
+  .resto-inline-name {
+    font-family: 'EB Garamond', Palatino, serif;
+    font-size: 1rem;
+    color: #2C1E0E;
+    font-weight: 600;
+  }
+  .resto-inline-address {
+    font-size: 0.8rem;
+    color: var(--sortilege);
+    margin-top: 2px;
+    font-weight: 600;
+    word-break: break-word;
+  }
+  .resto-inline-address::before { content: '📍 '; font-size: 0.72rem; }
+  .resto-inline-desc { font-size: 0.8rem; color: var(--gris); margin-top: 2px; line-height: 1.5; }
+  .resto-inline-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .resto-tag-i {
+    font-size: 0.62rem;
+    padding: 2px 8px;
+    border-radius: 100px;
+    background: var(--griffondor);
+    color: #FDDADA;
+    letter-spacing: 0.02em;
+  }
+  .resto-tag-i.tip { background: #1E2E1E; color: #8ABE8A; }
+
+  /* ── ITINÉRAIRE ── */
+  .itinerary {
+    background: #F5EDD8;
+    border: 1px solid rgba(196,164,74,0.4);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+  }
+  .itinerary-title {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7A5C1E;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .itinerary-steps { display: flex; flex-direction: column; }
+  .itin-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    position: relative;
+  }
+  .itin-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 13px;
+    top: 28px;
+    bottom: -2px;
+    width: 1px;
+    background: rgba(139,100,30,0.25);
+  }
+  .itin-dot {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .itin-dot.start  { background: #EDE0C0; border: 1px solid #C4A44A; }
+  .itin-dot.metro  { background: #DDD8F0; border: 1px solid #4A3B89; }
+  .itin-dot.dlr    { background: #D0EDED; border: 1px solid #00908E; }
+  .itin-dot.walk   { background: #D8EDD8; border: 1px solid #3A7A3A; }
+  .itin-dot.arrive { background: #EDE0C0; border: 2px solid #C4A44A; }
+  .itin-dot.change { background: #EDDDD0; border: 1px solid #A06040; }
+  .itin-info { flex: 1; padding-bottom: 8px; min-width: 0; }
+  .itin-label {
+    font-size: 0.6rem;
+    color: #8A7050;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1px;
+    line-height: 1.4;
+  }
+  .itin-main {
+    font-size: 0.92rem;
+    color: #2C1E0E;
+    font-family: 'EB Garamond', serif;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .itin-sub {
+    font-size: 0.8rem;
+    color: #5A4A30;
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+  .itin-tip {
+    font-size: 0.76rem;
+    color: #5A4010;
+    background: rgba(196,164,74,0.18);
+    border-left: 3px solid var(--or);
+    padding: 4px 10px;
+    border-radius: 0 6px 6px 0;
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  /* ── RÉCAP RESTAURANTS ── */
+  .resto-card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid rgba(196,164,74,0.2);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .resto-card:hover { box-shadow: 0 4px 16px rgba(196,164,74,0.1); border-color: rgba(196,164,74,0.4); }
+  .resto-icon {
+    font-size: 1.4rem;
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: rgba(196,164,74,0.12);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .resto-body { flex: 1; min-width: 0; }
+  .resto-name { font-family: 'EB Garamond', Palatino, serif; font-size: 1rem; color: #1C1218; line-height: 1.3; }
+  .resto-address { font-size: 0.8rem; color: var(--sortilege); margin-top: 3px; font-weight: 600; word-break: break-word; }
+  .resto-address::before { content: '📍 '; font-size: 0.72rem; }
+  .resto-desc { font-size: 0.8rem; color: var(--gris); margin-top: 3px; line-height: 1.5; }
+  .resto-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .rtag { font-size: 0.62rem; padding: 2px 8px; border-radius: 100px; background: var(--griffondor); color: #FDDADA; }
+  .rtag.day { background: #2A2050; color: #B8AAEE; border: 0.5px solid #6B5FCC; }
+  .rtag.tip { background: #1E2E1E; color: #8ABE8A; }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 28px 16px;
+    background: var(--nuit);
+    color: rgba(196,164,74,0.4);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    border-top: 1px solid rgba(196,164,74,0.2);
+  }
+  .footer strong { color: var(--or); }
+
+  /* ── RESPONSIVE MOBILE ── */
+  @media (max-width: 480px) {
+    .hero { padding: 40px 16px 32px; }
+    .hero-stars { letter-spacing: 0.25rem; }
+    .practical { padding: 12px 16px; gap: 8px 14px; }
+    .practical-item { font-size: 0.8rem; }
+    .container { padding: 20px 12px 50px; }
+    .card-header { padding: 12px 12px 10px; gap: 10px; }
+    .card-icon { width: 36px; height: 36px; font-size: 1.1rem; border-radius: 8px; }
+    .card-body { padding: 10px 12px 12px; }
+    .card-desc { font-size: 0.88rem; }
+    .nav-btn { padding: 7px 10px; min-width: 54px; }
+    .nav-btn .nav-num { font-size: 1rem; }
+    .resto-inline { padding: 10px 12px; gap: 10px; }
+    .resto-inline-icon { width: 36px; height: 36px; font-size: 1.1rem; }
+    .tip-box { padding: 10px 12px; }
+    .transport-banner { padding: 10px 12px; }
+    .itinerary { padding: 10px 12px; }
+    .itin-dot { width: 24px; height: 24px; font-size: 0.7rem; }
+    .itin-step:not(:last-child)::after { left: 12px; }
+    .section-label { gap: 10px; margin-top: 28px; }
+    .section-label .day-num { width: 28px; height: 28px; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-stars">✦ ✦ ✦ ✦ ✦</div>
+  <h1>Londres en <em>famille</em></h1>
+  <p class="subtitle">Programme de voyage · 5 jours</p>
+  <div class="dates">🗓 <span>27 avril → 1er mai 2025</span> · 4 voyageurs</div>
+</div>
+
+<!-- INFOS PRATIQUES -->
+<div class="practical">
+  <div class="practical-item" data-icon="🏡">Airbnb : <strong>10 Grenville Street</strong></div>
+  <div class="practical-item" data-icon="🃏"><strong>Oyster Card</strong> — transports &amp; cable car</div>
+  <div class="practical-item" data-icon="👶">Enfants : <strong>12 ans</strong> &amp; <strong>6 ans</strong></div>
+</div>
+
+<!-- NAV STICKY -->
+<nav class="day-nav" id="dayNav">
+  <a class="nav-btn active" href="#jour1" data-day="jour1">
+    <span class="nav-num">1</span>
+    <span class="nav-label">Lundi</span>
+  </a>
+  <div class="nav-sep"></div>
+  <a class="nav-btn" href="#jour2" data-day="jour2">
+    <span class="nav-num">2</span>
+    <span class="nav-label">Mardi</span>
+  </a>
+  <div class="nav-sep"></div>
+  <a class="nav-btn" href="#jour3" data-day="jour3">
+    <span class="nav-num">⚡</span>
+    <span class="nav-label">Mercredi</span>
+  </a>
+  <div class="nav-sep"></div>
+  <a class="nav-btn" href="#jour4" data-day="jour4">
+    <span class="nav-num">4</span>
+    <span class="nav-label">Jeudi</span>
+  </a>
+  <div class="nav-sep"></div>
+  <a class="nav-btn" href="#jour5" data-day="jour5">
+    <span class="nav-num">5</span>
+    <span class="nav-label">Vendredi</span>
+  </a>
+  <div class="nav-sep"></div>
+  <a class="nav-btn" href="#restos" data-day="restos">
+    <span class="nav-num">🍽</span>
+    <span class="nav-label">Restos</span>
+  </a>
+</nav>
+
+<div class="container">
+
+  <!-- LÉGENDE -->
+  <div class="legend">
+    <div class="legend-item"><span class="tag tag-free">Gratuit</span></div>
+    <div class="legend-item"><span class="tag tag-kids">Kid-friendly</span></div>
+    <div class="legend-item"><span class="tag tag-walk">À pied</span></div>
+    <div class="legend-item"><span class="tag tag-tip">Bon plan</span></div>
+    <div class="legend-item"><span class="tag tag-transport">Transport</span></div>
+  </div>
+
+  <!-- ==================== LUNDI ==================== -->
+  <div class="day-section" id="jour1">
+    <div class="section-label">
+      <div class="day-num">1</div>
+      <span>Lundi 27 avril — Arrivée</span>
+    </div>
+
+    <div class="transport-banner">
+      <span class="t-icon">🚂</span>
+      <div><strong>Eurostar</strong> · Départ 8h32 → Arrivée London St-Pancras 10h00 · Check-in Airbnb à 15h00</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-serpent">🌿</div>
+        <div>
+          <div class="card-title">St James's Park &amp; Buckingham Palace</div>
+          <div class="card-time">10h30 → 13h00</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Après l'arrivée à St-Pancras, parfait pour se dégourdir les jambes. Le parc royal est magnifique avec son lac, ses pélicans et ses écureuils. Vue imprenable sur Buckingham Palace. Idéal pour les enfants qui ont besoin de se défouler après le train.</p>
+        <div class="tag-row">
+          <span class="tag tag-free">Gratuit</span>
+          <span class="tag tag-kids">Kid-friendly</span>
+          <span class="tag tag-walk">À pied du métro</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-griffon">🎡</div>
+        <div>
+          <div class="card-title">Vue sur la Tamise — South Bank</div>
+          <div class="card-time">13h00 → 15h00</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">La promenade du South Bank offre de superbes vues sur la Tamise et la skyline. Traversez le <strong>Millennium Bridge</strong> pour la vue emblématique sur St Paul's Cathedral (lieu du film Harry Potter !). Le Tate Modern est juste à côté pour une pause culture express.</p>
+        <div class="tag-row">
+          <span class="tag tag-free">Gratuit</span>
+          <span class="tag tag-walk">Balade à pied</span>
+          <span class="tag tag-kids">Kid-friendly</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="resto-inline">
+      <div class="resto-inline-icon">🥐</div>
+      <div class="resto-inline-body">
+        <div class="resto-inline-label">🍽 Suggestion repas</div>
+        <div class="resto-inline-name">Borough Market — Brunch &amp; déjeuner</div>
+        <div class="resto-inline-address">8 Southwark St, London SE1 1TL</div>
+        <div class="resto-inline-desc">Le marché gastronomique emblématique de Londres. À combiner avec la balade sur le Millennium Bridge.</div>
+        <div class="resto-inline-tags">
+          <span class="resto-tag-i tip">Mar–Sam 10h–17h</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">💡</div>
+      <p><strong>Conseil dépôt bagages :</strong> Avant de rejoindre l'Airbnb à 15h, déposez vos bagages à la consigne de St-Pancras (Excess Baggage Company, ~£10/bagage). Vous serez libres pour la matinée !</p>
+    </div>
+  </div>
+
+  <!-- ==================== MARDI ==================== -->
+  <div class="day-section" id="jour2">
+    <div class="section-label">
+      <div class="day-num">2</div>
+      <span>Mardi 28 avril — East London</span>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-serpent">🐄</div>
+        <div>
+          <div class="card-title">Mudchute City Farm — Isle of Dogs</div>
+          <div class="card-time">9h30 → 11h30</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Une ferme associative en plein cœur de Londres ! Chèvres, cochons, lamas, poules... Les enfants adorent. Vue spectaculaire sur les gratte-ciels de Canary Wharf en arrière-plan. Parfait pour votre fils de 6 ans.</p>
+        <div class="tag-row">
+          <span class="tag tag-free">Gratuit</span>
+          <span class="tag tag-kids">Parfait pour les petits</span>
+          <span class="tag tag-transport">🚆 DLR — Crossharbour</span>
+        </div>
+        <div class="itinerary">
+          <div class="itinerary-title">🗺 Itinéraire depuis l'Airbnb (Grenville St)</div>
+          <div class="itinerary-steps">
+            <div class="itin-step">
+              <div class="itin-dot start">🏠</div>
+              <div class="itin-info">
+                <div class="itin-label">Départ</div>
+                <div class="itin-main">King's Cross St Pancras</div>
+                <div class="itin-sub">5 min à pied depuis Grenville St</div>
+              </div>
+            </div>
+            <div class="itin-step">
+              <div class="itin-dot metro">🚇</div>
+              <div class="itin-info">
+                <div class="itin-label">Northern Line → direction Bank/Morden · 4 arrêts</div>
+                <div class="itin-main">King's Cross → Bank</div>
+                <div class="itin-sub">~10 min · Monter en milieu de rame pour la sortie Bank/DLR</div>
+              </div>
+            </div>
+            <div class="itin-step">
+              <div class="itin-dot change">🔄</div>
+              <div class="itin-info">
+                <div class="itin-label">Correspondance à Bank</div>
+                <div class="itin-main">Northern Line → DLR</div>
+                <div class="itin-sub">Suivre panneaux "DLR" · ascenseur disponible · ~5 min de marche interne</div>
+              </div>
+            </div>
+            <div class="itin-step">
+              <div class="itin-dot dlr">🚆</div>
+              <div class="itin-info">
+                <div class="itin-label">DLR → direction Lewisham · 5 arrêts</div>
+                <div class="itin-main">Bank → Crossharbour</div>
+                <div class="itin-sub">~12 min · Monter n'importe où, le DLR est automatisé</div>
+              </div>
+            </div>
+            <div class="itin-step">
+              <div class="itin-dot arrive">📍</div>
+              <div class="itin-info">
+                <div class="itin-label">Arrivée</div>
+                <div class="itin-main">Crossharbour — Mudchute Farm</div>
+                <div class="itin-sub">Ascenseur disponible · 3 min à pied</div>
+                <div class="itin-tip">⏱ Durée totale : ~30 min · Zones 1–2 Oyster</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-ambre">🚡</div>
+        <div>
+          <div class="card-title">Téléphérique Emirates Air Line</div>
+          <div class="card-time">11h30 → 13h00</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Depuis Mudchute, rejoignez Royal Victoria en DLR pour prendre le téléphérique. 10 minutes de traversée au-dessus de la Tamise avec vue panoramique sur Canary Wharf et l'O2 Arena. Magique pour les enfants !</p>
+        <div class="tag-row">
+          <span class="tag tag-tip">£4.50 adulte / £2.30 enfant</span>
+          <span class="tag tag-tip">Oyster Card -25%</span>
+          <span class="tag tag-transport">🚆 DLR — Royal Victoria</span>
+        </div>
+        <div class="itinerary">
+          <div class="itinerary-title">🗺 Depuis Mudchute (enchaînement direct)</div>
+          <div class="itinerary-steps">
+            <div class="itin-step">
+              <div class="itin-dot start">📍</div>
+              <div class="itin-info">
+                <div class="itin-label">Départ</div>
+                <div class="itin-main">Crossharbour DLR</div>
+                <div class="itin-sub">Reprendre le DLR direction Beckton/Stratford</div>
+              </div>
+            </div>
+            <div class="itin-step">
+              <div class="itin-dot dlr">🚆</div>
+              <div class="itin-info">
+                <div class="itin-label">DLR → direction Beckton · 3 arrêts</div>
+                <div class="itin-main">Crossharbour → Royal Victoria</div>
+                <div class="itin-sub">~7 min · Monter en tête de rame pour être près de la sortie</div>
+              </div>
+            </div>
+            <div class="itin-step">
+              <div class="itin-dot arrive">📍</div>
+              <div class="itin-info">
+                <div class="itin-label">Arrivée</div>
+                <div class="itin-main">Royal Victoria — Téléphérique</div>
+                <div class="itin-sub">Station Emirates Air Line à 2 min à pied</div>
+                <div class="itin-tip">⏱ ~10 min depuis Mudchute · Payer avec Oyster (-25%)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider">Après-midi</div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-or">🎨</div>
+        <div>
+          <div class="card-title">Brick Lane &amp; Shoreditch — Street Art</div>
+          <div class="card-time">14h30 → 17h30</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Quartiers tendance et artistiques. Le street art de Shoreditch est mondialement connu. Old Spitalfields Market (10h-20h) pour flâner. BoxPark pour un goûter dans une ambiance originale. Balade très vivante et colorée, idéale pour les ados.</p>
+        <div class="tag-row">
+          <span class="tag tag-free">Street art gratuit</span>
+          <span class="tag tag-kids">Super pour les 12 ans</span>
+          <span class="tag tag-transport">🚇 Aldgate East</span>
+        </div>
+        <div class="itinerary">
+          <div class="itinerary-title">🗺 Depuis Royal Victoria ou l'Airbnb</div>
+          <div class="itinerary-steps">
+            <div class="itin-step">
+              <div class="itin-dot metro">🚇</div>
+              <div class="itin-info">
+                <div class="itin-label">Option A — depuis l'Airbnb · Hammersmith &amp; City Line (rose)</div>
+                <div class="itin-main">King's Cross → Aldgate East</div>
+                <div class="itin-sub">Direction Hammersmith · 3 arrêts directs · ~10 min</div>
+                <div class="itin-tip">💺 Monter en queue de rame — sortie côté Whitechapel High St / Brick Lane</div>
+              </div>
+            </div>
+            <div class="itin-step">
+              <div class="itin-dot arrive">📍</div>
+              <div class="itin-info">
+                <div class="itin-label">Arrivée · Sortie Est</div>
+                <div class="itin-main">Aldgate East — Brick Lane</div>
+                <div class="itin-sub">Sortir Whitechapel High Street → tourner à gauche → Brick Lane à 3 min</div>
+                <div class="itin-tip">⏱ ~15 min depuis l'Airbnb · Zone 1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MERCREDI ==================== -->
+  <div class="day-section" id="jour3">
+    <div class="section-label">
+      <div class="day-num">3</div>
+      <span>Mercredi 29 avril — Harry Potter Day ⚡</span>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-magie">⚡</div>
+        <div>
+          <div class="card-title">Voie 9¾ — King's Cross</div>
+          <div class="card-time">Matin</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Le passage emblématique entre le mur de briques à King's Cross Station. Photo incontournable ! La boutique à côté est parfaite pour les cadeaux. À 10 min à pied de l'Airbnb.</p>
+        <div class="tag-row">
+          <span class="tag tag-free">Gratuit</span>
+          <span class="tag tag-kids">Incontournable</span>
+          <span class="tag tag-walk">10 min à pied</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-magie">🪄</div>
+        <div>
+          <div class="card-title">Studios Harry Potter — Warner Bros</div>
+          <div class="card-time">Départ 11h30 · Visite 13h30–17h30 · Retour 19h00</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Le clou du voyage pour les fans ! Bus depuis King's Cross (Bus stop T). Décors authentiques, costumes, effets spéciaux... Comptez bien 4h sur place. Prévoir de quoi grignoter (boutique sur place, prix élevés).</p>
+        <div class="tag-row">
+          <span class="tag tag-kids">Inoubliable</span>
+          <span class="tag tag-tip">Repas à emporter conseillé</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JEUDI ==================== -->
+  <div class="day-section" id="jour4">
+    <div class="section-label">
+      <div class="day-num">4</div>
+      <span>Jeudi 30 avril — Greenwich &amp; Centre</span>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-serpent">⚓</div>
+        <div>
+          <div class="card-title">Quartier de Greenwich</div>
+          <div class="card-time">9h30 → 13h00</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Greenwich Market (mar-dim) pour le brunch et les trouvailles locales. Promenade au bord de la Tamise, vue sur l'O2 Arena. Le parc de Greenwich permet aux enfants de courir librement avec une vue imprenable sur les toits de Londres depuis la colline.</p>
+        <div class="tag-row">
+          <span class="tag tag-kids">Kid-friendly</span>
+          <span class="tag tag-transport">🚆 DLR — Cutty Sark</span>
+          <span class="tag tag-free">Entrée parc gratuite</span>
+        </div>
+        <div class="itinerary">
+          <div class="itinerary-title">🗺 Itinéraire depuis l'Airbnb (Grenville St)</div>
+          <div class="itinerary-steps">
+            <div class="itin-step">
+              <div class="itin-dot start">🏠</div>
+              <div class="itin-info">
+                <div class="itin-label">Départ</div>
+                <div class="itin-main">King's Cross St Pancras</div>
+                <div class="itin-sub">5 min à pied depuis Grenville St</div>
+              </div>
+            </div>
+            <div class="itin-step">
+              <div class="itin-dot metro">🚇</div>
+              <div class="itin-info">
+                <div class="itin-label">Northern Line → direction Bank/Morden · 4 arrêts</div>
+                <div class="itin-main">King's Cross → Bank</div>
+                <div class="itin-sub">~10 min · Monter en milieu de rame pour sortie Bank/DLR</div>
+              </div>
+            </div>
+            <div class="itin-step">
+              <div class="itin-dot change">🔄</div>
+              <div class="itin-info">
+                <div class="itin-label">Correspondance à Bank</div>
+                <div class="itin-main">Northern Line → DLR</div>
+                <div class="itin-sub">Ascenseur + travelator disponibles · ~5 min de marche interne</div>
+              </div>
+            </div>
+            <div class="itin-step">
+              <div class="itin-dot dlr">🚆</div>
+              <div class="itin-info">
+                <div class="itin-label">DLR → direction Lewisham · 8 arrêts</div>
+                <div class="itin-main">Bank → Cutty Sark for Maritime Greenwich</div>
+                <div class="itin-sub">~20 min · Vue sur la Tamise et Canary Wharf depuis le DLR !</div>
+              </div>
+            </div>
+            <div class="itin-step">
+              <div class="itin-dot arrive">📍</div>
+              <div class="itin-info">
+                <div class="itin-label">Arrivée</div>
+                <div class="itin-main">Cutty Sark — Greenwich</div>
+                <div class="itin-sub">Sortie unique · Greenwich Market à 2 min · Parc à 10 min à pied</div>
+                <div class="itin-tip">⏱ Durée totale : ~40 min · Zones 1–2 Oyster</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resto-inline">
+      <div class="resto-inline-icon">🧇</div>
+      <div class="resto-inline-body">
+        <div class="resto-inline-label">🍽 Suggestion déjeuner</div>
+        <div class="resto-inline-name">Greenwich Market — Street Food</div>
+        <div class="resto-inline-address">5B Greenwich Market, London SE10 9HZ</div>
+        <div class="resto-inline-desc">Cuisine du monde, street food locale et artisans créatifs. À combiner avec la visite du quartier.</div>
+        <div class="resto-inline-tags">
+          <span class="resto-tag-i tip">Ouvert mar–dim</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="resto-inline">
+      <div class="resto-inline-icon">🍕</div>
+      <div class="resto-inline-body">
+        <div class="resto-inline-label">🍽 Alternative déjeuner</div>
+        <div class="resto-inline-name">Jamie's Italian — Greenwich</div>
+        <div class="resto-inline-address">17-19 Nelson Rd, Greenwich, London SE10 9JB</div>
+        <div class="resto-inline-desc">100% Kid-Friendly, cuisine italienne décontractée. Parfait après la visite du marché ou du parc.</div>
+        <div class="resto-inline-tags">
+          <span class="resto-tag-i">Kid-friendly</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-griffon">🦁</div>
+        <div>
+          <div class="card-title">House of MinaLima (Soho)</div>
+          <div class="card-time">Après-midi</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">La galerie des graphistes officiels de Harry Potter. Entrée gratuite sur 4 niveaux ! Illustrations originales, affiches du Ministère de la Magie, journaux La Gazette du Sorcier... Un complément parfait après les Studios.</p>
+        <div class="tag-row">
+          <span class="tag tag-free">Entrée gratuite</span>
+          <span class="tag tag-kids">Parfait après les Studios HP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-nuit">🐉</div>
+        <div>
+          <div class="card-title">Leadenhall Market — Le Chaudron Baveur</div>
+          <div class="card-time">Fin d'après-midi</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Le marché victorien qui a servi de décor pour Diagon Alley dans le premier film HP. L'entrée principale avec son plafond peint est sublime. Juste à côté, ne ratez pas le fameux immeuble utilisé comme entrée du Chaudron Baveur !</p>
+        <div class="tag-row">
+          <span class="tag tag-free">Gratuit</span>
+          <span class="tag tag-kids">Lieu de tournage HP</span>
+          <span class="tag tag-transport">🚇 Bank</span>
+        </div>
+        <div class="itinerary">
+          <div class="itinerary-title">🗺 Depuis Greenwich (enchaînement de la journée)</div>
+          <div class="itinerary-steps">
+            <div class="itin-step">
+              <div class="itin-dot start">📍</div>
+              <div class="itin-info">
+                <div class="itin-label">Départ</div>
+                <div class="itin-main">Cutty Sark DLR</div>
+                <div class="itin-sub">Reprendre le DLR direction Bank</div>
+              </div>
+            </div>
+            <div class="itin-step">
+              <div class="itin-dot dlr">🚆</div>
+              <div class="itin-info">
+                <div class="itin-label">DLR → direction Bank · 8 arrêts</div>
+                <div class="itin-main">Cutty Sark → Bank</div>
+                <div class="itin-sub">~20 min · Rester à bord direction Bank terminus</div>
+              </div>
+            </div>
+            <div class="itin-step">
+              <div class="itin-dot arrive">📍</div>
+              <div class="itin-info">
+                <div class="itin-label">Arrivée — Sortie Cornhill</div>
+                <div class="itin-main">Bank → Leadenhall Market</div>
+                <div class="itin-sub">Sortir par <strong>Exit Cornhill/Lombard Street</strong> → remonter Cornhill vers l'est → Gracechurch Street → Leadenhall Market à gauche · 5 min à pied</div>
+                <div class="itin-tip">⏱ ~25 min depuis Greenwich · Le Chaudron Baveur (Bull's Head Passage) est à 200m du marché</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VENDREDI ==================== -->
+  <div class="day-section" id="jour5">
+    <div class="section-label">
+      <div class="day-num">5</div>
+      <span>Vendredi 1er mai — Centre &amp; Départ</span>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">⏰</div>
+      <p>Check-out Airbnb à <strong>11h00</strong> · Déposez vos bagages à la consigne (King's Cross) · Train retour <strong>17h31</strong> → GDN 21h00</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-or">💂</div>
+        <div>
+          <div class="card-title">Relève de la Garde — Buckingham Palace</div>
+          <div class="card-time">10h30 — Arrivée pour 11h00</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">La cérémonie de la relève de la garde est un classique incontournable. Arrivez à 10h30 pour trouver une bonne place devant le palais. La parade se déroule généralement à 11h00 (vérifier le programme sur le site royal). Très apprécié des enfants !</p>
+        <div class="tag-row">
+          <span class="tag tag-free">Gratuit</span>
+          <span class="tag tag-kids">Spectaculaire</span>
+          <span class="tag tag-tip">Vérifier horaires sur royal.uk</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-serpent">🦕</div>
+        <div>
+          <div class="card-title">Musée d'Histoire Naturelle</div>
+          <div class="card-time">11h30 → 14h00</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">L'un des plus beaux musées gratuits du monde. Le squelette de baleine bleue "Hope" dans la grande salle est époustouflant. Les galeries dinosaures raviront les enfants. Réservez votre créneau gratuit en ligne pour éviter les files d'attente !</p>
+        <div class="tag-row">
+          <span class="tag tag-free">Entrée gratuite</span>
+          <span class="tag tag-kids">Parfait pour les deux enfants</span>
+          <span class="tag tag-tip">Réserver en ligne</span>
+          <span class="tag tag-transport">🚇 South Kensington</span>
+        </div>
+        <div class="itinerary">
+          <div class="itinerary-title">🗺 Itinéraire depuis l'Airbnb (Grenville St)</div>
+          <div class="itinerary-steps">
+            <div class="itin-step">
+              <div class="itin-dot start">🏠</div>
+              <div class="itin-info">
+                <div class="itin-label">Départ</div>
+                <div class="itin-main">King's Cross St Pancras</div>
+                <div class="itin-sub">5 min à pied depuis Grenville St</div>
+              </div>
+            </div>
+            <div class="itin-step">
+              <div class="itin-dot metro">🚇</div>
+              <div class="itin-info">
+                <div class="itin-label">Piccadilly Line (bleu foncé) → direction Heathrow · 9 arrêts directs, sans changement</div>
+                <div class="itin-main">King's Cross → South Kensington</div>
+                <div class="itin-sub">~17 min · Monter en milieu-avant de rame</div>
+                <div class="itin-tip">💡 Prendre la Piccadilly vers le sud-ouest (direction Heathrow/Cockfosters)</div>
+              </div>
+            </div>
+            <div class="itin-step">
+              <div class="itin-dot arrive">📍</div>
+              <div class="itin-info">
+                <div class="itin-label">Arrivée — Suivre panneaux "Museums"</div>
+                <div class="itin-main">South Kensington → Musée par tunnel piéton</div>
+                <div class="itin-sub">Dès la sortie des portiques, suivre "Museums" → tunnel souterrain couvert → Musée à gauche immédiatement</div>
+                <div class="itin-tip">⏱ ~22 min · Zone 1 · Pas besoin de traverser la route !</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-ambre">🎡</div>
+        <div>
+          <div class="card-title">Leicester Square → Regent Street → Hamleys</div>
+          <div class="card-time">14h30 → 16h30</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Statues cinéma à Leicester Square (dont Harry Potter !), M&amp;M's Store et Lego Store. Remontez Regent Street pour atteindre <strong>Hamleys</strong> — le plus grand magasin de jouets au monde sur 7 étages. Carnaby Street pour l'ambiance branchée. Piccadilly Circus pour la photo finale !</p>
+        <div class="tag-row">
+          <span class="tag tag-kids">Paradis des enfants</span>
+          <span class="tag tag-free">Statues gratuites</span>
+          <span class="tag tag-walk">Circuit à pied</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="resto-inline">
+      <div class="resto-inline-icon">🐟</div>
+      <div class="resto-inline-body">
+        <div class="resto-inline-label">🍽 Suggestion déjeuner</div>
+        <div class="resto-inline-name">Golden Hind — Fish &amp; Chips</div>
+        <div class="resto-inline-address">73 Marylebone Lane, London W1U 2PN</div>
+        <div class="resto-inline-desc">Institution londonienne depuis 1914. À deux pas de Regent Street, idéal après la visite de Hamleys.</div>
+        <div class="resto-inline-tags">
+          <span class="resto-tag-i">Incontournable</span>
+          <span class="resto-tag-i tip">Depuis 1914</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="transport-banner">
+      <span class="t-icon">🚂</span>
+      <div>Départ <strong>London St-Pancras 17h31</strong> → Arrivée GDN <strong>21h00</strong> · Prévoir d'arriver 30 min avant</div>
+    </div>
+  </div>
+
+  <!-- ==================== RÉCAP RESTAURANTS ==================== -->
+  <div class="day-section" id="restos">
+    <div class="section-label">
+      <div class="day-num">🍽</div>
+      <span>Récap — Bonnes adresses</span>
+    </div>
+
+    <div class="resto-card">
+      <div class="resto-icon">🐟</div>
+      <div class="resto-body">
+        <div class="resto-name">Golden Hind — Fish &amp; Chips</div>
+        <div class="resto-address">73 Marylebone Lane, London W1U 2PN</div>
+        <div class="resto-desc">Institution londonienne depuis 1914. L'une des meilleures adresses de la ville, à deux pas de Regent Street.</div>
+        <div class="resto-tags">
+          <span class="rtag">Incontournable</span>
+          <span class="rtag tip">Depuis 1914</span>
+          <span class="rtag day">Vendredi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="resto-card">
+      <div class="resto-icon">🍕</div>
+      <div class="resto-body">
+        <div class="resto-name">Jamie's Italian — Greenwich</div>
+        <div class="resto-address">17-19 Nelson Rd, Greenwich, London SE10 9JB</div>
+        <div class="resto-desc">100% Kid-Friendly, cuisine italienne décontractée. Parfait pour le déjeuner lors de la journée Greenwich.</div>
+        <div class="resto-tags">
+          <span class="rtag">Kid-friendly</span>
+          <span class="rtag day">Jeudi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="resto-card">
+      <div class="resto-icon">🥐</div>
+      <div class="resto-body">
+        <div class="resto-name">Borough Market — Brunch</div>
+        <div class="resto-address">8 Southwark St, London SE1 1TL</div>
+        <div class="resto-desc">Le marché gastronomique emblématique de Londres. Produits frais et street food du monde entier.</div>
+        <div class="resto-tags">
+          <span class="rtag day">Lundi</span>
+          <span class="rtag tip">Mar–Sam 10h–17h</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="resto-card">
+      <div class="resto-icon">🧇</div>
+      <div class="resto-body">
+        <div class="resto-name">Greenwich Market — Street Food</div>
+        <div class="resto-address">5B Greenwich Market, London SE10 9HZ</div>
+        <div class="resto-desc">Cuisine du monde, street food locale et artisans créatifs. Idéal pour le déjeuner lors de la journée Greenwich.</div>
+        <div class="resto-tags">
+          <span class="rtag day">Jeudi</span>
+          <span class="rtag tip">Ouvert mar–dim</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Programme conçu pour <strong>4 voyageurs</strong> · Londres, Avril–Mai 2025 · Have a jolly good trip! 🇬🇧
+</div>
+
+<script>
+  // Navigation active state on scroll
+  const sections = document.querySelectorAll('.day-section');
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const nav = document.getElementById('dayNav');
+
+  function setActive(id) {
+    navBtns.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.day === id);
+    });
+    // Scroll active button into view in the nav bar
+    const activeBtn = nav.querySelector('.active');
+    if (activeBtn) {
+      activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+  }
+
+  // Smooth scroll + active on click
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.getElementById(btn.dataset.day);
+      if (target) {
+        const navH = nav.getBoundingClientRect().height;
+        const top = target.getBoundingClientRect().top + window.scrollY - navH - 12;
+        window.scrollTo({ top, behavior: 'smooth' });
+        setActive(btn.dataset.day);
+      }
+    });
+  });
+
+  // Update active on scroll using IntersectionObserver
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setActive(entry.target.id);
+      }
+    });
+  }, {
+    rootMargin: '-20% 0px -70% 0px',
+    threshold: 0
+  });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
