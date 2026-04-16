@@ -484,6 +484,38 @@
   .rtag.day { background: #2A2050; color: #B8AAEE; border: 0.5px solid #6B5FCC; }
   .rtag.tip { background: #1E2E1E; color: #8ABE8A; }
 
+  /* ── LIENS CLIQUABLES ── */
+  .link-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  a.lien-maps, a.lien-web, a.lien-tfl, a.lien-resa {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.75rem;
+    font-family: 'Crimson Text', serif;
+    font-weight: 600;
+    transition: opacity 0.15s;
+    white-space: nowrap;
+  }
+  a.lien-maps  { background: #E8F0FE; color: #1A56C4; }
+  a.lien-tfl   { background: #E3EDF8; color: #003B8E; }
+  a.lien-web   { background: #F0EAF8; color: #5B2D8E; }
+  a.lien-resa  { background: #E6F5EC; color: #1A7A3A; }
+  a.lien-maps:hover, a.lien-web:hover, a.lien-tfl:hover, a.lien-resa:hover { opacity: 0.72; }
+  a.addr-link {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--sortilege);
+    margin-top: 3px;
+    font-weight: 600;
+    word-break: break-word;
+    text-decoration: none;
+  }
+  a.addr-link::before { content: '📍 '; font-size: 0.72rem; }
+  a.addr-link:hover { text-decoration: underline; }
+
   /* ── FOOTER ── */
   .footer {
     text-align: center;
@@ -609,6 +641,10 @@
           <span class="tag tag-kids">Kid-friendly</span>
           <span class="tag tag-walk">À pied du métro</span>
         </div>
+        <div class="link-row">
+          <a class="lien-maps" href="https://maps.apple.com/?address=St+James%27s+Park,+London+SW1A+2BJ" target="_blank">🗺 St James's Park</a>
+          <a class="lien-maps" href="https://maps.apple.com/?address=Buckingham+Palace,+London+SW1A+1AA" target="_blank">🗺 Buckingham Palace</a>
+        </div>
       </div>
     </div>
 
@@ -627,6 +663,11 @@
           <span class="tag tag-walk">Balade à pied</span>
           <span class="tag tag-kids">Kid-friendly</span>
         </div>
+        <div class="link-row">
+          <a class="lien-maps" href="https://maps.apple.com/?address=Millennium+Bridge,+London+EC4V+3QB" target="_blank">🗺 Millennium Bridge</a>
+          <a class="lien-maps" href="https://maps.apple.com/?address=Bankside,+London+SE1+9TG" target="_blank">🗺 South Bank</a>
+          <a class="lien-web" href="https://www.tate.org.uk/visit/tate-modern" target="_blank">🌐 Tate Modern</a>
+        </div>
       </div>
     </div>
 
@@ -635,7 +676,8 @@
       <div class="resto-inline-body">
         <div class="resto-inline-label">🍽 Suggestion repas</div>
         <div class="resto-inline-name">Borough Market — Brunch &amp; déjeuner</div>
-        <div class="resto-inline-address">8 Southwark St, London SE1 1TL</div>
+        <a class="addr-link" href="https://maps.apple.com/?address=8+Southwark+St,+London+SE1+1TL" target="_blank">8 Southwark St, London SE1 1TL</a>
+        <div class="link-row"><a class="lien-web" href="https://boroughmarket.org.uk" target="_blank">🌐 Site officiel</a><a class="lien-maps" href="https://maps.apple.com/?address=8+Southwark+St,+London+SE1+1TL" target="_blank">🗺 Itinéraire</a></div>
         <div class="resto-inline-desc">Le marché gastronomique emblématique de Londres. À combiner avec la balade sur le Millennium Bridge.</div>
         <div class="resto-inline-tags">
           <span class="resto-tag-i tip">Mar–Sam 10h–17h</span>
@@ -670,6 +712,11 @@
           <span class="tag tag-free">Gratuit</span>
           <span class="tag tag-kids">Parfait pour les petits</span>
           <span class="tag tag-transport">🚆 DLR — Crossharbour</span>
+        </div>
+        <div class="link-row">
+          <a class="lien-web" href="https://www.mudchute.org" target="_blank">🌐 Site officiel</a>
+          <a class="lien-maps" href="https://maps.apple.com/?address=Pier+St,+London+E14+3HP" target="_blank">🗺 Itinéraire</a>
+          <a class="lien-tfl" href="https://tfl.gov.uk/tube/stop/940GZZDLCHR/crossharbour-dlr-station" target="_blank">🚆 Station Crossharbour</a>
         </div>
         <div class="itinerary">
           <div class="itinerary-title">🗺 Itinéraire depuis l'Airbnb (Grenville St)</div>
@@ -735,6 +782,10 @@
           <span class="tag tag-tip">Oyster Card -25%</span>
           <span class="tag tag-transport">🚆 DLR — Royal Victoria</span>
         </div>
+        <div class="link-row">
+          <a class="lien-web" href="https://www.emiratesairline.co.uk" target="_blank">🌐 Emirates Air Line</a>
+          <a class="lien-maps" href="https://maps.apple.com/?address=27+Western+Gateway,+London+E16+1FA" target="_blank">🗺 Station Royal Victoria</a>
+        </div>
         <div class="itinerary">
           <div class="itinerary-title">🗺 Depuis Mudchute (enchaînement direct)</div>
           <div class="itinerary-steps">
@@ -785,6 +836,11 @@
           <span class="tag tag-kids">Super pour les 12 ans</span>
           <span class="tag tag-transport">🚇 Aldgate East</span>
         </div>
+        <div class="link-row">
+          <a class="lien-maps" href="https://maps.apple.com/?address=Brick+Lane,+London+E1+6PU" target="_blank">🗺 Brick Lane</a>
+          <a class="lien-maps" href="https://maps.apple.com/?address=Old+Spitalfields+Market,+16+Horner+Square,+London+E1+6EW" target="_blank">🗺 Spitalfields Market</a>
+          <a class="lien-tfl" href="https://tfl.gov.uk/tube/stop/940GZZLUADE/aldgate-east-underground-station" target="_blank">🚇 Station Aldgate East</a>
+        </div>
         <div class="itinerary">
           <div class="itinerary-title">🗺 Depuis Royal Victoria ou l'Airbnb</div>
           <div class="itinerary-steps">
@@ -834,6 +890,10 @@
           <span class="tag tag-kids">Incontournable</span>
           <span class="tag tag-walk">10 min à pied</span>
         </div>
+        <div class="link-row">
+          <a class="lien-maps" href="https://maps.apple.com/?address=King%27s+Cross+Station,+London+N1C+4AP" target="_blank">🗺 King's Cross</a>
+          <a class="lien-web" href="https://www.harrypotterplatform934.com" target="_blank">🌐 Boutique 9¾</a>
+        </div>
       </div>
     </div>
 
@@ -850,6 +910,10 @@
         <div class="tag-row">
           <span class="tag tag-kids">Inoubliable</span>
           <span class="tag tag-tip">Repas à emporter conseillé</span>
+        </div>
+        <div class="link-row">
+          <a class="lien-web" href="https://www.wbstudiotour.co.uk" target="_blank">🌐 Site officiel</a>
+          <a class="lien-maps" href="https://maps.apple.com/?address=Studio+Tour+Drive,+Leavesden,+Watford+WD25+7LR" target="_blank">🗺 Localisation</a>
         </div>
       </div>
     </div>
@@ -876,6 +940,11 @@
           <span class="tag tag-kids">Kid-friendly</span>
           <span class="tag tag-transport">🚆 DLR — Cutty Sark</span>
           <span class="tag tag-free">Entrée parc gratuite</span>
+        </div>
+        <div class="link-row">
+          <a class="lien-maps" href="https://maps.apple.com/?address=Greenwich+Park,+London+SE10+8QY" target="_blank">🗺 Greenwich Park</a>
+          <a class="lien-web" href="https://greenwichmarket.london" target="_blank">🌐 Greenwich Market</a>
+          <a class="lien-tfl" href="https://tfl.gov.uk/tube/stop/940GZZDLCSA/cutty-sark-dlr-station" target="_blank">🚆 Station Cutty Sark</a>
         </div>
         <div class="itinerary">
           <div class="itinerary-title">🗺 Itinéraire depuis l'Airbnb (Grenville St)</div>
@@ -931,7 +1000,8 @@
       <div class="resto-inline-body">
         <div class="resto-inline-label">🍽 Suggestion déjeuner</div>
         <div class="resto-inline-name">Greenwich Market — Street Food</div>
-        <div class="resto-inline-address">5B Greenwich Market, London SE10 9HZ</div>
+        <a class="addr-link" href="https://maps.apple.com/?address=5B+Greenwich+Market,+London+SE10+9HZ" target="_blank">5B Greenwich Market, London SE10 9HZ</a>
+        <div class="link-row"><a class="lien-web" href="https://greenwichmarket.london" target="_blank">🌐 Site officiel</a><a class="lien-maps" href="https://maps.apple.com/?address=5B+Greenwich+Market,+London+SE10+9HZ" target="_blank">🗺 Itinéraire</a></div>
         <div class="resto-inline-desc">Cuisine du monde, street food locale et artisans créatifs. À combiner avec la visite du quartier.</div>
         <div class="resto-inline-tags">
           <span class="resto-tag-i tip">Ouvert mar–dim</span>
@@ -944,7 +1014,8 @@
       <div class="resto-inline-body">
         <div class="resto-inline-label">🍽 Alternative déjeuner</div>
         <div class="resto-inline-name">Jamie's Italian — Greenwich</div>
-        <div class="resto-inline-address">17-19 Nelson Rd, Greenwich, London SE10 9JB</div>
+        <a class="addr-link" href="https://maps.apple.com/?address=17-19+Nelson+Rd,+Greenwich,+London+SE10+9JB" target="_blank">17-19 Nelson Rd, Greenwich, London SE10 9JB</a>
+        <div class="link-row"><a class="lien-maps" href="https://maps.apple.com/?address=17-19+Nelson+Rd,+Greenwich,+London+SE10+9JB" target="_blank">🗺 Itinéraire</a></div>
         <div class="resto-inline-desc">100% Kid-Friendly, cuisine italienne décontractée. Parfait après la visite du marché ou du parc.</div>
         <div class="resto-inline-tags">
           <span class="resto-tag-i">Kid-friendly</span>
@@ -966,6 +1037,10 @@
           <span class="tag tag-free">Entrée gratuite</span>
           <span class="tag tag-kids">Parfait après les Studios HP</span>
         </div>
+        <div class="link-row">
+          <a class="lien-web" href="https://www.minalima.com" target="_blank">🌐 Site officiel</a>
+          <a class="lien-maps" href="https://maps.apple.com/?address=26+Greek+St,+London+W1D+5DE" target="_blank">🗺 Itinéraire</a>
+        </div>
       </div>
     </div>
 
@@ -983,6 +1058,10 @@
           <span class="tag tag-free">Gratuit</span>
           <span class="tag tag-kids">Lieu de tournage HP</span>
           <span class="tag tag-transport">🚇 Bank</span>
+        </div>
+        <div class="link-row">
+          <a class="lien-maps" href="https://maps.apple.com/?address=Gracechurch+St,+London+EC3V+0BT" target="_blank">🗺 Leadenhall Market</a>
+          <a class="lien-tfl" href="https://tfl.gov.uk/tube/stop/940GZZLUBNK/bank-underground-station" target="_blank">🚇 Infos station Bank</a>
         </div>
         <div class="itinerary">
           <div class="itinerary-title">🗺 Depuis Greenwich (enchaînement de la journée)</div>
@@ -1045,6 +1124,10 @@
           <span class="tag tag-kids">Spectaculaire</span>
           <span class="tag tag-tip">Vérifier horaires sur royal.uk</span>
         </div>
+        <div class="link-row">
+          <a class="lien-web" href="https://www.royal.uk/changing-guard" target="_blank">🌐 Horaires officiels</a>
+          <a class="lien-maps" href="https://maps.apple.com/?address=Buckingham+Palace,+London+SW1A+1AA" target="_blank">🗺 Buckingham Palace</a>
+        </div>
       </div>
     </div>
 
@@ -1063,6 +1146,11 @@
           <span class="tag tag-kids">Parfait pour les deux enfants</span>
           <span class="tag tag-tip">Réserver en ligne</span>
           <span class="tag tag-transport">🚇 South Kensington</span>
+        </div>
+        <div class="link-row">
+          <a class="lien-resa" href="https://www.nhm.ac.uk/visit/book-tickets.html" target="_blank">🎟 Réserver (gratuit)</a>
+          <a class="lien-web" href="https://www.nhm.ac.uk" target="_blank">🌐 Site officiel</a>
+          <a class="lien-maps" href="https://maps.apple.com/?address=Cromwell+Rd,+London+SW7+5BD" target="_blank">🗺 Itinéraire</a>
         </div>
         <div class="itinerary">
           <div class="itinerary-title">🗺 Itinéraire depuis l'Airbnb (Grenville St)</div>
@@ -1113,6 +1201,12 @@
           <span class="tag tag-free">Statues gratuites</span>
           <span class="tag tag-walk">Circuit à pied</span>
         </div>
+        <div class="link-row">
+          <a class="lien-maps" href="https://maps.apple.com/?address=Leicester+Square,+London+WC2H+7NA" target="_blank">🗺 Leicester Square</a>
+          <a class="lien-web" href="https://www.hamleys.com" target="_blank">🌐 Hamleys</a>
+          <a class="lien-maps" href="https://maps.apple.com/?address=188+Regent+St,+London+W1B+5BT" target="_blank">🗺 Hamleys</a>
+          <a class="lien-maps" href="https://maps.apple.com/?address=Piccadilly+Circus,+London+W1B+5EU" target="_blank">🗺 Piccadilly Circus</a>
+        </div>
       </div>
     </div>
 
@@ -1121,7 +1215,8 @@
       <div class="resto-inline-body">
         <div class="resto-inline-label">🍽 Suggestion déjeuner</div>
         <div class="resto-inline-name">Golden Hind — Fish &amp; Chips</div>
-        <div class="resto-inline-address">73 Marylebone Lane, London W1U 2PN</div>
+        <a class="addr-link" href="https://maps.apple.com/?address=73+Marylebone+Lane,+London+W1U+2PN" target="_blank">73 Marylebone Lane, London W1U 2PN</a>
+        <div class="link-row"><a class="lien-maps" href="https://maps.apple.com/?address=73+Marylebone+Lane,+London+W1U+2PN" target="_blank">🗺 Itinéraire</a></div>
         <div class="resto-inline-desc">Institution londonienne depuis 1914. À deux pas de Regent Street, idéal après la visite de Hamleys.</div>
         <div class="resto-inline-tags">
           <span class="resto-tag-i">Incontournable</span>
@@ -1147,7 +1242,7 @@
       <div class="resto-icon">🐟</div>
       <div class="resto-body">
         <div class="resto-name">Golden Hind — Fish &amp; Chips</div>
-        <div class="resto-address">73 Marylebone Lane, London W1U 2PN</div>
+        <a class="addr-link" href="https://maps.apple.com/?address=73+Marylebone+Lane,+London+W1U+2PN" target="_blank">73 Marylebone Lane, London W1U 2PN</a>
         <div class="resto-desc">Institution londonienne depuis 1914. L'une des meilleures adresses de la ville, à deux pas de Regent Street.</div>
         <div class="resto-tags">
           <span class="rtag">Incontournable</span>
@@ -1161,7 +1256,7 @@
       <div class="resto-icon">🍕</div>
       <div class="resto-body">
         <div class="resto-name">Jamie's Italian — Greenwich</div>
-        <div class="resto-address">17-19 Nelson Rd, Greenwich, London SE10 9JB</div>
+        <a class="addr-link" href="https://maps.apple.com/?address=17-19+Nelson+Rd,+Greenwich,+London+SE10+9JB" target="_blank">17-19 Nelson Rd, Greenwich, London SE10 9JB</a>
         <div class="resto-desc">100% Kid-Friendly, cuisine italienne décontractée. Parfait pour le déjeuner lors de la journée Greenwich.</div>
         <div class="resto-tags">
           <span class="rtag">Kid-friendly</span>
@@ -1174,7 +1269,7 @@
       <div class="resto-icon">🥐</div>
       <div class="resto-body">
         <div class="resto-name">Borough Market — Brunch</div>
-        <div class="resto-address">8 Southwark St, London SE1 1TL</div>
+        <a class="addr-link" href="https://maps.apple.com/?address=8+Southwark+St,+London+SE1+1TL" target="_blank">8 Southwark St, London SE1 1TL</a>
         <div class="resto-desc">Le marché gastronomique emblématique de Londres. Produits frais et street food du monde entier.</div>
         <div class="resto-tags">
           <span class="rtag day">Lundi</span>
@@ -1187,7 +1282,7 @@
       <div class="resto-icon">🧇</div>
       <div class="resto-body">
         <div class="resto-name">Greenwich Market — Street Food</div>
-        <div class="resto-address">5B Greenwich Market, London SE10 9HZ</div>
+        <a class="addr-link" href="https://maps.apple.com/?address=5B+Greenwich+Market,+London+SE10+9HZ" target="_blank">5B Greenwich Market, London SE10 9HZ</a>
         <div class="resto-desc">Cuisine du monde, street food locale et artisans créatifs. Idéal pour le déjeuner lors de la journée Greenwich.</div>
         <div class="resto-tags">
           <span class="rtag day">Jeudi</span>
